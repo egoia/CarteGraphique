@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['vérifier_20l_20alignement_0',['vérifier l&apos;alignement',['../group__storage.html#autotoc_md294',1,'']]],
+  ['vérifier_20la_20configuration_20du_20framebuffer_1',['vérifier la configuration du framebuffer',['../group__framebuffer.html#autotoc_md286',1,'']]],
+  ['vérifier_20les_20erreurs_20de_20compilation_20du_20shader_2',['vérifier les erreurs de compilation du shader',['../group__tuto2GL.html#autotoc_md227',1,'']]],
+  ['valeur_20constante_3',['openGL 4.4 : initialiser une texture avec une couleur / valeur constante',['../group__storage__texture.html#autotoc_md308',1,'']]],
+  ['valeurs_20par_20défaut_4',['effacer le framebuffer / valeurs par défaut',['../group__framebuffer.html#autotoc_md288',1,'']]],
+  ['vao_5',['vao',['../group__tuto3GL.html#autotoc_md233',1,'attributs de sommets, vertex array object, vao'],['../group__tuto4GL.html#single_buffer',1,'exemple : utiliser un seul buffer pour stocker les attributs et configurer le vao']]],
+  ['variable_20aléatoire_6',['densité de probabilité et variable aléatoire',['../group__mc.html#autotoc_md130',1,'']]],
+  ['variables_7',['uniforms, varyings et variables',['../group__glsl.html#autotoc_md87',1,'']]],
+  ['variance_8',['réduction de variance',['../group__mcvar.html#autotoc_md150',1,'']]],
+  ['variance_20en_20image_9',['variance en image...',['../group__mcvar.html#autotoc_md151',1,'']]],
+  ['varyings_20et_20variables_10',['uniforms, varyings et variables',['../group__glsl.html#autotoc_md87',1,'']]],
+  ['vcpkg_20et_20visual_20studio_11',['vcpkg et visual studio',['../group__installation.html#autotoc_md20',1,'']]],
+  ['version_20opengl_204_203_12',['version openGL 4.3',['../group__tuto4GL.html#autotoc_md241',1,'']]],
+  ['vertex_20array_20object_13',['vertex array object',['../group__interfaceC.html#autotoc_md97',1,'créer un vertex array object'],['../group__tuto4GL.html#vao',1,'vertex array object']]],
+  ['vertex_20array_20object_20vao_14',['attributs de sommets, vertex array object, vao',['../group__tuto3GL.html#autotoc_md233',1,'']]],
+  ['vertex_20buffer_15',['et si les attributs sont dans le même vertex buffer ?',['../group__tuto4GL.html#autotoc_md240',1,'']]],
+  ['vertex_20buffers_20et_20index_20buffer_16',['vertex buffers et index buffer',['../group__tuto4GL.html#buffers',1,'']]],
+  ['vertex_20organisation_20des_20données_17',['draw base vertex, organisation des données',['../group__draw.html#autotoc_md253',1,'']]],
+  ['vertex_20shader_18',['vertex shader',['../group__tuto5GL.html#autotoc_md246',1,'écrire le fragment shader (et le vertex shader)'],['../group__shader__reflect.html#autotoc_md194',1,'lister les attributs utilisés par un program / vertex shader']]],
+  ['vertex_20shader_20et_20glsl_19',['vertex shader et GLSL',['../group__glsl.html#autotoc_md85',1,'']]],
+  ['vertex_20shader_20glgetattriblocation_200_20',['et si un attribut n&apos;existe plus dans le vertex shader ?? ( glGetAttribLocation( ) &amp;lt; 0 )',['../group__tuto4GL.html#autotoc_md239',1,'']]],
+  ['veut_20initialiser_20un_20buffer_20statique_20en_20plusieurs_20fois_21',['veut initialiser un buffer statique en plusieurs fois',['../group__ressources.html#autotoc_md167',1,'openGL 3.3 : et si on veut initialiser un buffer statique en plusieurs fois ?'],['../todo.html#_todo000008',1,'openGL 3.3 : et si on veut initialiser un buffer statique en plusieurs fois ?']]],
+  ['visual_20studio_22',['visual studio',['../group__installation.html#autotoc_md20',1,'vcpkg et visual studio'],['../group__installation.html#autotoc_md8',1,'windows + visual studio']]],
+  ['vrai_20avec_20les_20ombres_23',['et pour de vrai ? (avec les ombres)',['../group__eqrendu.html#autotoc_md79',1,'']]],
+  ['vraiment_20bien_24',['et ça marche vraiment bien ?',['../group__bvh2.html#autotoc_md46',1,'']]]
+];

@@ -1,0 +1,11 @@
+var searchData=
+[
+  ['name_0',['name',['../structMaterials.html#af2f40a417de4479405a6fe9e4a306a11',1,'Materials::name(const int id) const'],['../structMaterials.html#ae3f36ffe70ed1a7e1fe1127a32a593f2',1,'Materials::name(const int id)']]],
+  ['negate_1',['negate',['../classTQuaternion.html#a05d3ba491d77640e4c1c819f9a5c0f1c',1,'TQuaternion']]],
+  ['normal_2',['Normal',['../group__math.html#ga303eded5cb05cfbb456885ca45a38611',1,'Normal(const Transform &amp;m):&#160;mat.cpp'],['../group__math.html#ga303eded5cb05cfbb456885ca45a38611',1,'Normal(const Transform &amp;m):&#160;mat.cpp']]],
+  ['normal_3',['normal',['../structTransform.html#a6d2bff441674937f07bf5ce4e7480478',1,'Transform::normal()'],['../classMesh.html#a7fbd39a7dfae79f202e1226b00daa17d',1,'Mesh::normal(const vec3 &amp;n)'],['../classMesh.html#abb7f85eee98d95c28bf23242c0824108',1,'Mesh::normal(const Vector &amp;n)'],['../classMesh.html#a09bdd6dafbd03063ed912ad459036624',1,'Mesh::normal(const float x, const float y, const float z)'],['../classMesh.html#a9bfbc0121339a5a90ed427334b419217',1,'Mesh::normal(const unsigned int id, const vec3 &amp;n)'],['../classMesh.html#aa3757b7265bd34fe7fd71435f9ce5678',1,'Mesh::normal(const unsigned int id, const Vector &amp;n)'],['../classMesh.html#a95994f331a5974a7528691c588a597f5',1,'Mesh::normal(const unsigned int id, const float x, const float y, const float z)'],['../structTriangle.html#a7d2e7155afbc8f87f54b1e6962ba3719',1,'Triangle::normal()']]],
+  ['normal_5fbuffer_4',['normal_buffer',['../classMesh.html#af325190fd817e184cada22b9fb85eab8',1,'Mesh']]],
+  ['normal_5fbuffer_5fsize_5',['normal_buffer_size',['../classMesh.html#af96396fbcc0e0ed8297ad8a4a3755db4',1,'Mesh']]],
+  ['normalize_6',['normalize',['../classTQuaternion.html#a6fd03df905000c31f4bfccd4b02a0805',1,'TQuaternion::normalize()'],['../group__math.html#gae536ea1a67e0b896ceebfeff08b18d3d',1,'normalize(const Vector &amp;v):&#160;vec.cpp'],['../group__math.html#gae536ea1a67e0b896ceebfeff08b18d3d',1,'normalize(const Vector &amp;v):&#160;vec.cpp']]],
+  ['normals_7',['normals',['../mesh__data_8cpp.html#ab643d7c9eebe383b78549110b02cb6a7',1,'normals(MeshData &amp;data):&#160;mesh_data.cpp'],['../mesh__data_8h.html#ab643d7c9eebe383b78549110b02cb6a7',1,'normals(MeshData &amp;data):&#160;mesh_data.cpp']]]
+];

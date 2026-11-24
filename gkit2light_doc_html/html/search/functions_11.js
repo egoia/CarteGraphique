@@ -1,0 +1,16 @@
+var searchData=
+[
+  ['sample_0',['sample',['../classImage.html#ad18fbe07123110fa3bad846cf247de00',1,'Image']]],
+  ['sample_5ftexture_1',['sample_texture',['../tuto__bvh2__gltf__brdf_8cpp.html#a707021b1b9acb23f8eda2b7959f747ab',1,'tuto_bvh2_gltf_brdf.cpp']]],
+  ['scale_2',['Scale',['../group__math.html#gafbada810214c6ec4093f01f6de412318',1,'Scale(const float x, const float y, const float z):&#160;mat.cpp'],['../group__math.html#gafbada810214c6ec4093f01f6de412318',1,'Scale(const float x, const float y, const float z):&#160;mat.cpp']]],
+  ['screenshot_3',['screenshot',['../group__openGL.html#ga2301f05c4c29216bec5ee6cfe0455d00',1,'screenshot(const char *filename):&#160;texture.cpp'],['../group__openGL.html#gac857adabbdc99ded92ac65eba7742a75',1,'screenshot(const char *prefix, const int id):&#160;texture.cpp'],['../group__openGL.html#ga2301f05c4c29216bec5ee6cfe0455d00',1,'screenshot(const char *filename):&#160;texture.cpp'],['../group__openGL.html#gac857adabbdc99ded92ac65eba7742a75',1,'screenshot(const char *prefix, const int id):&#160;texture.cpp']]],
+  ['select_4',['select',['../group__application.html#ga726215e8d6eb35aec4d0ebab69734cfe',1,'select(Widgets &amp;w, const char *text, const int option, int &amp;status):&#160;widgets.cpp'],['../group__application.html#ga726215e8d6eb35aec4d0ebab69734cfe',1,'select(Widgets &amp;widgets, const char *text, const int option, int &amp;status):&#160;widgets.cpp']]],
+  ['setaxisangle_5',['setAxisAngle',['../classTQuaternion.html#a64eccdb8cd295dd0203db9c91b05bcda',1,'TQuaternion']]],
+  ['setvalue_6',['setValue',['../classTQuaternion.html#af601a3fb6f444c488d0d31f1c996ed11',1,'TQuaternion']]],
+  ['shading_7',['shading',['../classDrawParam.html#af6b79049ebdbe5debc2b0bb10eab1e64',1,'DrawParam']]],
+  ['size_8',['size',['../classImage.html#a305d74c05e84ac5f7b262863cfec185d',1,'Image']]],
+  ['sky_9',['sky',['../classDrawParam.html#a25b5b93f6900564d58ec1fd2bac16f91',1,'DrawParam::sky(const Vector &amp;d, const Color &amp;c)'],['../classDrawParam.html#acf08929329093c1c23424f5e51c5e367',1,'DrawParam::sky(const bool flag=true)']]],
+  ['smart_5fpath_10',['smart_path',['../group__application.html#ga03bc669c2ab4e12a56aac4c14f4c4a4d',1,'smart_path(const char *filename):&#160;window.cpp'],['../group__application.html#ga03bc669c2ab4e12a56aac4c14f4c4a4d',1,'smart_path(const char *filename):&#160;window.cpp']]],
+  ['srgb_11',['srgb',['../group__image.html#ga6be9a5f39a1a8151924c036e0ceb4480',1,'srgb(const Color &amp;color):&#160;color.cpp'],['../group__image.html#ga6be9a5f39a1a8151924c036e0ceb4480',1,'srgb(const Color &amp;color):&#160;color.cpp'],['../group__image.html#gae452fcc77cf7795093757bbbfa2e3e94',1,'srgb(const Image &amp;image):&#160;image_io.cpp'],['../group__image.html#gac847d48c6371dec13c63dcadb1b45b41',1,'srgb(const ImageData &amp;image):&#160;image_io.cpp'],['../group__image.html#gae452fcc77cf7795093757bbbfa2e3e94',1,'srgb(const Image &amp;image):&#160;image_io.cpp'],['../group__image.html#gac847d48c6371dec13c63dcadb1b45b41',1,'srgb(const ImageData &amp;image):&#160;image_io.cpp']]],
+  ['sun_12',['sun',['../classDrawParam.html#adc29b7d77fa24760003fad4d55f1c192',1,'DrawParam::sun(const Vector &amp;d, const Color &amp;c)'],['../classDrawParam.html#a0f217ec9da12177e1b809dcd9f13939f',1,'DrawParam::sun(const bool flag=true)']]]
+];

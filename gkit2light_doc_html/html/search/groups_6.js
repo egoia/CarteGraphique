@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['démarrer_20avec_20gkit_0',['bilan : démarrer avec gKit',['../group__bilan1.html',1,'']]],
+  ['d_20un_20shader_20program_1',['afficher plusieurs triangles, modifier les paramètres uniform d&apos;un shader program',['../group__tuto3GL.html',1,'']]],
+  ['de_20bvh_20optimal_20sah_20et_20parcours_20efficace_2',['construction de BVH optimal, SAH et parcours efficace',['../group__sah.html',1,'']]],
+  ['de_20cubemap_3',['utilisation, chargement et création de cubemap',['../group__cubemap.html',1,'']]],
+  ['de_20données_4',['ressources cpu / gpu et transfert de données',['../group__ressources.html',1,'']]],
+  ['de_20nombres_20aléatoires_5',['Rendu et générateurs de nombres aléatoires',['../group__rng.html',1,'']]],
+  ['de_20points_20vecteur_20matrices_20transformations_6',['manipulations de points, vecteur, matrices, transformations',['../group__math.html',1,'']]],
+  ['de_20rayons_7',['de rayons',['../group__bvh2.html',1,'instances et lancer de rayons ?'],['../group__precision.html',1,'précision numérique et lancer de rayons'],['../group__intrort.html',1,'principes du lancer de rayons']]],
+  ['de_20rayons_20ça_20rame_20ou_20pas_8',['le lancer de rayons, ça rame ? ou pas ?',['../group__acceleration.html',1,'']]],
+  ['de_20rendu_9',['de rendu',['../group__mcrendu.html',1,'Monte Carlo et équation de rendu'],['../group__eqrendu.html',1,'synthèse réaliste et intégration numérique : l&apos;équation de rendu']]],
+  ['de_20sommet_20vertex_20array_20object_10',['configurer un format de sommet, vertex array object',['../group__tuto4GL.html',1,'']]],
+  ['de_20variance_11',['Monte Carlo, convergence et réduction de variance',['../group__mcvar.html',1,'']]],
+  ['des_20images_12',['utilitaires pour manipuler des images',['../group__image.html',1,'']]],
+  ['des_20objets_203d_13',['utilitaires pour manipuler des objets 3d',['../group__objet3D.html',1,'']]],
+  ['des_20shaders_14',['première application avec des shaders',['../group__tuto__mesh__shader.html',1,'']]],
+  ['details_15',['transformations, projection et textures : ombres simples et details',['../group__decals.html',1,'']]],
+  ['direct_16',['Monte Carlo et éclairage direct',['../group__mcdirect.html',1,'']]],
+  ['direct_20_3a_20structurer_20le_20code_17',['Monte Carlo, éclairage direct : structurer le code',['../group__mcdirect__code.html',1,'']]],
+  ['données_18',['ressources cpu / gpu et transfert de données',['../group__ressources.html',1,'']]],
+  ['draw_20indirect_19',['openGL 4.3 : multi draw indirect',['../group__mdi.html',1,'']]],
+  ['du_20lancer_20de_20rayons_20',['principes du lancer de rayons',['../group__intrort.html',1,'']]],
+  ['du_20temps_20cpu_20et_20gpu_21',['mesure du temps cpu et gpu',['../group__time.html',1,'']]]
+];
