@@ -82,6 +82,12 @@ public:
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
 
+        //TODO ajouter la verification des indexes
+        if (m_objet.index_count() > 0)
+            // maillage indexé
+        else
+            // sommets non indexés
+
         //*NORMALS
         glBindBuffer(GL_ARRAY_BUFFER, vboNormals);
 
@@ -99,6 +105,7 @@ public:
         glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 
         //*TEXTURE 
+        //TODO for each texture
         glGenTextures(1, &texture);
         glBindTexture(GL_TEXTURE_2D, texture);
         
@@ -112,6 +119,7 @@ public:
         ImageData image= read_image_data("data/house-RGBA.png");
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, image.width, image.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, image.data());
         glGenerateMipmap(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, 0);
 
         //*SHADER
         shader = read_program("shaders/Texture.glsl");
@@ -170,8 +178,10 @@ public:
         // dessine un objet... avec sa propre transformation model
         glUseProgram(shader);
 
+        //TODO for each material
+
         glActiveTexture(GL_TEXTURE0);
-        //?glBindTexture(GL_TEXTURE_2D, texture); ici pas besoin on le fait une fois pour toute au dessus car on a une seule texture
+        //TODO glBindTexture(GL_TEXTURE_2D, texture); ici  besoin on a pas une seule texture
         int textLocation = glGetUniformLocation(shader, "diffuse_color");
         glUniform1i(textLocation, 0);
 
@@ -199,6 +209,7 @@ public:
 
 protected:
     Mesh m_objet;
+    //TODO liste de texture
     GLuint vao, vboPos, vboUV, vboNormals, texture, shader;
 };
 
