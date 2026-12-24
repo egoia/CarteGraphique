@@ -8,6 +8,9 @@
 #include "draw.h"        
 #include "app_camera.h"        // classe Application a deriver
 
+//TODO fonction qui retourne l'indice 1D des cases visibles
+
+//TODO fonction qui donne un indice 1D d'une case à partir d'un point
 
 // utilitaire. creation d'une grille / repere. permet de visualiser l'espace autour des objets.
 Mesh make_grid( const int n= 10 )
@@ -58,15 +61,19 @@ public:
     {
         camera().lookat(Point(0, 0, 0), 30.0f);
 
-        m_objet= read_mesh("data/house.obj");
+        m_objet= read_mesh("data/san-miguel.obj");
+
+        //TODO trier par materiau puis par case du tableau 
+
+        //TODO utiliser m_objet.triangle_material_index(i);
+        groups = m_objet.groups();
 
         vao = 0;
 
         vboUV = 0;
         vboPos = 0;
         vboNormals = 0;
-
-        texture = 0;
+        ebo = 0;
 
         glGenVertexArrays(1, &vao);
         glGenBuffers(1, &vboPos);
@@ -82,11 +89,14 @@ public:
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
 
-        //TODO ajouter la verification des indexes
-        if (m_objet.index_count() > 0)
-            // maillage indexé
-        else
-            // sommets non indexés
+        //*INDICES
+        if (m_objet.index_count() > 0){
+            glGenBuffers(1, &ebo);
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_objet.index_count() * sizeof(unsigned int), m_objet.indices().data(), GL_STATIC_DRAW); 
+        }
+            
 
         //*NORMALS
         glBindBuffer(GL_ARRAY_BUFFER, vboNormals);
@@ -105,9 +115,47 @@ public:
         glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 
         //*TEXTURE 
-        //TODO for each texture
-        glGenTextures(1, &texture);
-        glBindTexture(GL_TEXTURE_2D, texture);
+        textures.resize(m_objet.materials().texture_filenames.size());
+        for(int i =0; i<m_objet.materials().texture_filenames.size(); i++){
+            glGenTextures(1, &textures[i]);
+            glBindTexture(GL_TEXTURE_2D, textures[i]);
+            
+            //Wraping parameters
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);	
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+            //Filtering parameters
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+            std::string filename = m_objet.materials().texture_filenames[i];
+            std::cout  << "handling : " << filename << std::endl;
+            ImageData image= read_image_data(filename.c_str());
+
+            //TODO REVOIR CE GROS CODE
+            if (image.width == 0 || image.height == 0 ||
+                (image.channels != 3 && image.channels != 4)) {
+                std::cerr << "Invalid texture image: " << filename
+                          << " (channels: " << image.channels << ")\n";
+                return -1;
+            }
+
+            const GLenum format = image.channels == 4 ? GL_RGBA : GL_RGB;
+            const GLint internalFormat = image.channels == 4 ? GL_RGBA8 : GL_RGB8;
+            GLint previousUnpackAlignment;
+            glGetIntegerv(GL_UNPACK_ALIGNMENT, &previousUnpackAlignment);
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, image.width, image.height, 0,
+                         format, GL_UNSIGNED_BYTE, image.data());
+            glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
+            //TODO FIN GROS CODE
+            glGenerateMipmap(GL_TEXTURE_2D);
+            glBindTexture(GL_TEXTURE_2D, 0);
+        }
+        //*WHITE TEXTURE
+        GLuint white = 0;
+        glGenTextures(1, &white);
+        glBindTexture(GL_TEXTURE_2D, white);
         
         //Wraping parameters
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);	
@@ -116,16 +164,20 @@ public:
         //Filtering parameters
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        ImageData image= read_image_data("data/house-RGBA.png");
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, image.width, image.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, image.data());
+
+        const unsigned char whitePixel[] = {255, 255, 255, 255};
+
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, whitePixel);
         glGenerateMipmap(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, 0);
 
+        textures.push_back(white);
+
         //*SHADER
-        shader = read_program("shaders/Texture.glsl");
+        shader = read_program("shaders/blinn_phong.glsl");
         if(!program_ready(shader))
         {
-            program_print_errors(shader, "shaders/Texture.glsl");
+            program_print_errors(shader, "shaders/blinn_phong.glsl");
             return -1;
         }
      
@@ -148,6 +200,9 @@ public:
         m_objet.release();
         release_program(shader);
         release_buffers(vao);
+        for(int i = 0; i<textures.size();i++){
+            glDeleteTextures(1, &textures[i]);
+        }
         return 0;   // pas d'erreur
     }
     
@@ -176,18 +231,9 @@ public:
         
         
         // dessine un objet... avec sa propre transformation model
-        glUseProgram(shader);
-
-        //TODO for each material
-
-        glActiveTexture(GL_TEXTURE0);
-        //TODO glBindTexture(GL_TEXTURE_2D, texture); ici  besoin on a pas une seule texture
-        int textLocation = glGetUniformLocation(shader, "diffuse_color");
-        glUniform1i(textLocation, 0);
-
-        int light_pos_location = glGetUniformLocation(shader, "light_pos");
-        glUniform3f(light_pos_location, 128.0f, 200.0f, 128.0f);
-
+        glUseProgram(shader);            
+        
+        //MVP
         Transform mvp = projection * view * model;
         int mvpLocation = glGetUniformLocation(shader, "mvpMatrix");
         glUniformMatrix4fv(
@@ -197,20 +243,64 @@ public:
             mvp.data()
         );
 
-        glBindVertexArray(vao);
-        glDrawArrays(
-            GL_TRIANGLES,
-            0,
-            m_objet.vertex_count()
-        );
+        //cam position
+        int cam_position_location = glGetUniformLocation(shader, "cam_position");
+        glUniform3f(cam_position_location, camera().position().x, camera().position().y, camera().position().z);
+
+        //light
+        int light_pos_location = glGetUniformLocation(shader, "light_pos");
+        glUniform3f(light_pos_location, 128.0f, 200.0f, 128.0f);
+
+        //diffuse strength
+        int diffuse_strength_location = glGetUniformLocation(shader, "diffuse_strength");
+        glUniform1f(diffuse_strength_location, .6f);
+
+        //specular color
+        int specular_color_location = glGetUniformLocation(shader, "specular_color");
+        glUniform3f(specular_color_location, 1.0f, 1.0f, 1.0f);
+
+        //specular strength
+        int specular_strength_location = glGetUniformLocation(shader, "specular_strength");
+        glUniform1f(specular_strength_location, .7f);
+
+        //specular strength
+        int specular_shininess_location = glGetUniformLocation(shader, "specular_shininess");
+        glUniform1f(specular_shininess_location, 32.f);
+
+        for(int i =0; i<groups.size(); i++){
+
+            TriangleGroup group = groups[i];
+
+            //diffuse texture
+            glActiveTexture(GL_TEXTURE0);
+            int texture_index = m_objet.materials().materials[group.index].diffuse_texture;
+            if (texture_index == -1) texture_index = textures.size() - 1; 
+
+            glBindTexture(GL_TEXTURE_2D, textures[texture_index]); 
+            int textLocation = glGetUniformLocation(shader, "diffuse_color");
+            glUniform1i(textLocation, 0);
+
+            glBindVertexArray(vao);
+            if (m_objet.index_count() > 0) {
+                glDrawElements(
+                    GL_TRIANGLES,
+                    group.n,
+                    GL_UNSIGNED_INT,
+                    (void*)(group.first * sizeof(unsigned int))
+                );
+            } else {
+                glDrawArrays(GL_TRIANGLES, group.first, group.n);
+            }
+        }
         
         return 1;
     }
 
 protected:
     Mesh m_objet;
-    //TODO liste de texture
-    GLuint vao, vboPos, vboUV, vboNormals, texture, shader;
+    std::vector<TriangleGroup> groups;
+    GLuint vao, ebo, vboPos, vboUV, vboNormals, shader;
+    std::vector<GLuint> textures;
 };
 
 

@@ -60,10 +60,10 @@ void main( )
 	float diffuse_factor = diffuse_strength * diffuse_light(vertex_normal, vertex_light_dir);
 	vec3 diffuse = diffuse_factor * diffuse_sample.rgb;
 
-	float specular_factor = specular_strength * specular_light(normal, vertex_light_dir, vertex_view_dir, specular_shininess);
-	vec4 specular = specular_factor * specular_color.rgb;
+	float specular_factor = specular_strength * specular_light(vertex_normal, vertex_light_dir, vertex_view_dir, specular_shininess);
+	vec3 specular = specular_factor * specular_color.rgb;
 
-	fragment_color= vec4(clamp(specular + diffuse, 0.0, 1.0), diffuse.a);
+	fragment_color= vec4(clamp(specular + diffuse, 0.0, 1.0), 1.0);
 }
 
 #endif
