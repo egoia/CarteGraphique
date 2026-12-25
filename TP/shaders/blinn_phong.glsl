@@ -5,12 +5,12 @@
 
 //SURFACE TO LIGHT 
 float diffuse_light(vec3 normal, vec3 light){
-    return max(0.0,dot(normal, light));
+    return max(0.0, dot(normal, light));
 }
 
 float specular_light(vec3 normal, vec3 light, vec3 view, float shininess){
-    vec3 r = light - 2 * dot(light, normal)*normal;
-    return pow(max(0.0, dot(-view, r)), shininess);
+    vec3 halfway = normalize(light + view);
+    return pow(max(0.0, dot(normal, halfway)), shininess);
 }
 
 #ifdef VERTEX_SHADER
@@ -34,8 +34,8 @@ void main( )
     gl_Position= mvpMatrix * vec4(position, 1);
 	vertex_normal = normal;
 	vertex_texcoord = texcoord;
-	vertex_light_dir = normalize(light_pos - position);
-	vertex_view_dir = normalize(position - cam_position);
+	vertex_light_dir = light_pos - position;
+	vertex_view_dir = cam_position - position;
 }
 #endif
 
@@ -45,7 +45,8 @@ in vec3 vertex_normal;
 in vec3 vertex_light_dir;
 in vec3 vertex_view_dir;
 
-uniform sampler2D diffuse_color;
+uniform sampler2D diffuse_texture;
+uniform vec3 diffuse_color;
 uniform float diffuse_strength;
 
 uniform vec3 specular_color;  //TODO peut etre texture
@@ -56,14 +57,24 @@ out vec4 fragment_color;
 
 void main( )
 {
-	vec4 diffuse_sample = texture(diffuse_color, vertex_texcoord);
-	float diffuse_factor = diffuse_strength * diffuse_light(vertex_normal, vertex_light_dir);
-	vec3 diffuse = diffuse_factor * diffuse_sample.rgb;
+	vec4 diffuse_sample = texture(diffuse_texture, vertex_texcoord);
+	if (diffuse_sample.a < 0.5)
+		discard;
 
-	float specular_factor = specular_strength * specular_light(vertex_normal, vertex_light_dir, vertex_view_dir, specular_shininess);
-	vec3 specular = specular_factor * specular_color.rgb;
+	vec3 normal = normalize(vertex_normal);
+	if (!gl_FrontFacing)
+		normal = -normal;
+	vec3 light = normalize(vertex_light_dir);
+	vec3 view = normalize(vertex_view_dir);
 
-	fragment_color= vec4(clamp(specular + diffuse, 0.0, 1.0), 1.0);
+	float diffuse_factor = diffuse_strength * diffuse_light(normal, light);
+	vec3 diffuse = diffuse_factor * diffuse_sample.rgb * diffuse_color;
+
+	float specular_factor = specular_strength * specular_light(normal, light, view, specular_shininess);
+	vec3 specular = specular_factor * specular_color;
+
+	fragment_color = vec4(clamp(specular + diffuse, 0.0, 1.0), 1.0);
+	//fragment_color = vec4(diffuse_sample.rgb * diffuse_color, 1.0);
 }
 
 #endif

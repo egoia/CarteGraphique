@@ -62,7 +62,7 @@ public:
     //fonction qui donne un indice 1D d'une case à partir d'un point
     int GridIndex(Vector p){
 
-        const Vector floating_grid_pos = p/CELL_SIZE;
+        const Vector floating_grid_pos = (p-GRID_MIN)/CELL_SIZE;
         const Vector grid_pos(floor(floating_grid_pos.x),floor(floating_grid_pos.y),floor(floating_grid_pos.z));
 
         return GRID_SIZE.y * GRID_SIZE.x * grid_pos.z + GRID_SIZE.x * grid_pos.y + grid_pos.x; 
@@ -91,11 +91,11 @@ public:
         //*TRIE PAR MATIERE PUIS PAR CASE
         Point pmin, pmax;
         m_objet.bounds(pmin, pmax);
+        GRID_MIN = (Vector)pmin;
         const Vector grid_size_float = (pmax - pmin)/CELL_SIZE;
         GRID_SIZE = Vector(ceil(grid_size_float.x), ceil(grid_size_float.y),ceil(grid_size_float.z));
         const int cell_count = GRID_SIZE.x * GRID_SIZE.y * GRID_SIZE.z;
 
-        //TODO faire pour mesh indexé et mesh pas indexé
         std::vector<unsigned int> triangle_order;
 
         for(int i = 0; i<m_objet.triangle_count(); i++){
@@ -233,8 +233,7 @@ public:
         glClearDepth(1.f);                          // profondeur par defaut
         glDepthFunc(GL_LESS);                       // ztest, conserver l'intersection la plus proche de la camera
         glEnable(GL_DEPTH_TEST);                    // activer le ztest
-        glEnable(GL_BLEND);
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDisable(GL_BLEND);
 
         return 0;   // pas d'erreur, sinon renvoyer -1
     }
@@ -305,7 +304,7 @@ public:
 
         //specular strength
         int specular_strength_location = glGetUniformLocation(shader, "specular_strength");
-        glUniform1f(specular_strength_location, .7f);
+        glUniform1f(specular_strength_location, .2f);
 
         //specular strength
         int specular_shininess_location = glGetUniformLocation(shader, "specular_shininess");
@@ -315,17 +314,22 @@ public:
         int current_group_index = 0;
 
         for(int i =0; i<material_count; i++){
+            
             //diffuse texture
             glActiveTexture(GL_TEXTURE0);
             int texture_index = m_objet.materials().materials[i].diffuse_texture;
             if (texture_index == -1) texture_index = textures.size() - 1; 
 
             glBindTexture(GL_TEXTURE_2D, textures[texture_index]); 
-            int textLocation = glGetUniformLocation(shader, "diffuse_color");
+            int textLocation = glGetUniformLocation(shader, "diffuse_texture");
             glUniform1i(textLocation, 0);
 
+            int color_location = glGetUniformLocation(shader, "diffuse_color");
+            Color color = m_objet.materials().materials[i].diffuse;
+            glUniform3f(color_location, color.r, color.g, color.b);
+
             //! Comme j'ai choisi de faire l'affichage matiere par matiere je dois faire le test de visibilité autant de fois qu'il y a de matiere par case dans le pire des cas ou sinon je dois me débrouiller avec un gros vecteur 
-            while(MaterialIndex(groups[current_group_index].index) == i){
+            while(current_group_index < groups.size() && MaterialIndex(groups[current_group_index].index) == i){
                 glBindVertexArray(vao);
                 if (m_objet.index_count() > 0) {
                     glDrawElements(
@@ -353,6 +357,7 @@ protected:
 
     const float CELL_SIZE = 1;
     Vector GRID_SIZE;
+    Vector GRID_MIN;
 
 };
 
