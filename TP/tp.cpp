@@ -8,9 +8,12 @@
 #include "draw.h"        
 #include "app_camera.h"        // classe Application a deriver
 
+
 //TODO fonction qui retourne l'indice 1D des cases visibles
 
-//TODO fonction qui donne un indice 1D d'une case à partir d'un point
+//TODO fonction teste visibilité 
+
+
 
 // utilitaire. creation d'une grille / repere. permet de visualiser l'espace autour des objets.
 Mesh make_grid( const int n= 10 )
@@ -55,6 +58,28 @@ class TP : public AppCamera
 public:
     // constructeur : donner les dimensions de l'image, et eventuellement la version d'openGL.
     TP( ) : AppCamera(1024, 640) {}
+
+    //fonction qui donne un indice 1D d'une case à partir d'un point
+    int GridIndex(Vector p){
+
+        const Vector floating_grid_pos = p/CELL_SIZE;
+        const Vector grid_pos(floor(floating_grid_pos.x),floor(floating_grid_pos.y),floor(floating_grid_pos.z));
+
+        return GRID_SIZE.y * GRID_SIZE.x * grid_pos.z + GRID_SIZE.x * grid_pos.y + grid_pos.x; 
+    }
+
+    // fonction qui donne le material index a partir du group index
+    int MaterialIndex(int group_index){
+        const int cell_count = GRID_SIZE.x * GRID_SIZE.y * GRID_SIZE.z;
+        //TODO verifier
+        return group_index / cell_count;
+    }
+
+    //fonction qui donne le grid index à partir du group index
+    int GridIndex(int group_index){
+        const int cell_count = GRID_SIZE.x * GRID_SIZE.y * GRID_SIZE.z;
+        return group_index % cell_count;
+    }
     
     // creation des objets de l'application
     int init( )
@@ -63,10 +88,30 @@ public:
 
         m_objet= read_mesh("data/san-miguel.obj");
 
-        //TODO trier par materiau puis par case du tableau 
+        //*TRIE PAR MATIERE PUIS PAR CASE
+        Point pmin, pmax;
+        m_objet.bounds(pmin, pmax);
+        const Vector grid_size_float = (pmax - pmin)/CELL_SIZE;
+        GRID_SIZE = Vector(ceil(grid_size_float.x), ceil(grid_size_float.y),ceil(grid_size_float.z));
+        const int cell_count = GRID_SIZE.x * GRID_SIZE.y * GRID_SIZE.z;
 
-        //TODO utiliser m_objet.triangle_material_index(i);
-        groups = m_objet.groups();
+        //TODO faire pour mesh indexé et mesh pas indexé
+        std::vector<unsigned int> triangle_order;
+
+        for(int i = 0; i<m_objet.triangle_count(); i++){
+            const TriangleData t = m_objet.triangle(i);
+            const Vector center = ((Vector)t.a + (Vector)t.c + (Vector)t.b)/3;
+            const unsigned int grid_index = GridIndex(center);
+
+            const unsigned int material_index = m_objet.triangle_material_index(i);
+
+            
+            const unsigned int group_index = material_index * cell_count + grid_index;
+            triangle_order.push_back(group_index);
+        }
+
+
+        groups = m_objet.groups(triangle_order);
 
         vao = 0;
 
@@ -221,7 +266,6 @@ public:
             near,
             far
         );
-
         
         // Transform viewport= Viewport(window_width(), window_height());
         glViewport(0, 0, window_width(), window_height());
@@ -267,29 +311,34 @@ public:
         int specular_shininess_location = glGetUniformLocation(shader, "specular_shininess");
         glUniform1f(specular_shininess_location, 32.f);
 
-        for(int i =0; i<groups.size(); i++){
+        int material_count = m_objet.materials().count();
+        int current_group_index = 0;
 
-            TriangleGroup group = groups[i];
-
+        for(int i =0; i<material_count; i++){
             //diffuse texture
             glActiveTexture(GL_TEXTURE0);
-            int texture_index = m_objet.materials().materials[group.index].diffuse_texture;
+            int texture_index = m_objet.materials().materials[i].diffuse_texture;
             if (texture_index == -1) texture_index = textures.size() - 1; 
 
             glBindTexture(GL_TEXTURE_2D, textures[texture_index]); 
             int textLocation = glGetUniformLocation(shader, "diffuse_color");
             glUniform1i(textLocation, 0);
 
-            glBindVertexArray(vao);
-            if (m_objet.index_count() > 0) {
-                glDrawElements(
-                    GL_TRIANGLES,
-                    group.n,
-                    GL_UNSIGNED_INT,
-                    (void*)(group.first * sizeof(unsigned int))
-                );
-            } else {
-                glDrawArrays(GL_TRIANGLES, group.first, group.n);
+            //! Comme j'ai choisi de faire l'affichage matiere par matiere je dois faire le test de visibilité autant de fois qu'il y a de matiere par case dans le pire des cas ou sinon je dois me débrouiller avec un gros vecteur 
+            while(MaterialIndex(groups[current_group_index].index) == i){
+                glBindVertexArray(vao);
+                if (m_objet.index_count() > 0) {
+                    glDrawElements(
+                        GL_TRIANGLES,
+                        groups[current_group_index].n,
+                        GL_UNSIGNED_INT,
+                        (void*)(groups[current_group_index].first * sizeof(unsigned int))
+                    );
+                } else {
+                    glDrawArrays(GL_TRIANGLES, groups[current_group_index].first, groups[current_group_index].n);
+                }
+
+                current_group_index++;
             }
         }
         
@@ -301,6 +350,10 @@ protected:
     std::vector<TriangleGroup> groups;
     GLuint vao, ebo, vboPos, vboUV, vboNormals, shader;
     std::vector<GLuint> textures;
+
+    const float CELL_SIZE = 1;
+    Vector GRID_SIZE;
+
 };
 
 
